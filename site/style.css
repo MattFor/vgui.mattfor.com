@@ -391,7 +391,7 @@ legend {
     position: relative;
     isolation: isolate;
     height: min(600px, 47vw);
-    clip-path: inset(-42px 0 0); /* the title bar may go over the top edge, so that it hides nothing of the page */
+    overflow: clip;
     border: 1px solid;
     border-color: var(--in);
     background: #1b2838;
@@ -427,6 +427,11 @@ legend {
 /* Out of reach of the pointer, so that no browser drags the picture out of its window */
 :is(.stage, .shot) :is(img, canvas) {
     pointer-events: none;
+}
+
+/* Maximised, the page starts below the title bar */
+.is-full .themed > * {
+    translate: 0 40px;
 }
 
 .themed {
@@ -556,7 +561,7 @@ footer .grip {
     aspect-ratio: 1200 / 780;
     border: 1px solid;
     border-color: var(--in);
-    overflow: hidden;
+    overflow: clip;
     background: color-mix(in srgb, var(--dark) 82%, #000);
 }
 

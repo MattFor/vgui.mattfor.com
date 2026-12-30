@@ -41,21 +41,22 @@ let normal; // where the window was before Minimise or Maximise
 
 function hold() {
     const box = placeOf(stage);
-    stage.classList.remove('is-moving');
+    stage.classList.remove('is-moving', 'is-small', 'is-full');
     stage.style.animation = 'none';
     normal = undefined;
-    stage.classList.remove('is-small');
     return box;
 }
-const highest = () => -4000 / stage.clientHeight; // the title bar, 40 px, above the edge
+// A finger holds the window only by its title bar: half of the bar stays in reach
+const touch = matchMedia('(pointer: coarse)');
+const highest = (h) => (touch.matches ? -2000 / stage.clientHeight : 12 - h);
 const moveLens = ({ x, y, w, h }, dx, dy) =>
-    place(stage, { x: clamp(x + dx, 12 - w, 88), y: clamp(y + dy, highest(), 92), w, h });
+    place(stage, { x: clamp(x + dx, 12 - w, 88), y: clamp(y + dy, highest(h), 92), w, h });
 const sizeLens = ({ x, y, w, h }, dx, dy) =>
     place(stage, {
         x,
         y,
         w: clamp(w + dx, 24, Math.max(w, 100 - Math.max(x, 0))),
-        h: clamp(h + dy, 12, Math.max(h, 100 - y))
+        h: clamp(h + dy, 12, Math.max(h, 100 - Math.max(y, 0)))
     });
 
 pull($('.title'), stage, hold, moveLens);
@@ -83,11 +84,12 @@ function snap(box, small) {
     stage.style.animation = 'none';
     stage.classList.add('is-moving');
     stage.classList.toggle('is-small', small && !back);
+    stage.classList.toggle('is-full', !small && !back);
     place(stage, back ? from : box);
     normal = back ? undefined : from;
 }
 $('.min').addEventListener('click', () => snap({ x: 1, y: 92, w: 32, h: 0 }, true));
-$('.max').addEventListener('click', () => snap({ x: 0, y: highest(), w: 100, h: 100 - highest() }, false));
+$('.max').addEventListener('click', () => snap({ x: 0, y: 0, w: 100, h: 100 }, false));
 
 /* The page of Steam and the palette */
 const root = document.documentElement;
@@ -195,7 +197,12 @@ let top = 1;
 const desk = $('.desk');
 for (const shot of all('.shot')) {
     const raise = () => (shot.style.zIndex = ++top);
-    const move = ({ x, y }, dx, dy) => place(shot, { x: clamp(x + dx, -30, 85), y: clamp(y + dy, 0, 88) });
+    const least = (size, area) => 12 - (size / area) * 100; // so much of the window stays inside
+    const move = ({ x, y }, dx, dy) =>
+        place(shot, {
+            x: clamp(x + dx, least(shot.offsetWidth, desk.clientWidth), 85),
+            y: clamp(y + dy, least(shot.offsetHeight, desk.clientHeight), 85)
+        });
     shot.addEventListener('focus', raise);
     shot.addEventListener('pointerdown', raise);
     shot.addEventListener('keydown', (event) => {
