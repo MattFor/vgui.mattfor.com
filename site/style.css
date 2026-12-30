@@ -463,7 +463,7 @@ legend {
         inset 0 0 0 1px var(--dark),
         0 0 0 2px var(--light),
         0 14px 34px rgb(0 0 0 / 0.55);
-    cursor: move;
+    cursor: grab;
 }
 
 .title {
@@ -490,7 +490,12 @@ legend {
     text-align: left;
     white-space: nowrap;
     text-overflow: ellipsis;
-    cursor: move;
+    cursor: grab;
+}
+
+:is(.lens, .shot):active,
+.lens:active .grab {
+    cursor: grabbing;
 }
 
 .key {
@@ -579,7 +584,7 @@ footer .grip {
     box-shadow:
         0 0 0 1px #14180f,
         0 14px 30px rgb(0 0 0 / 0.5);
-    cursor: move;
+    cursor: grab;
     touch-action: none;
     user-select: none;
 }
@@ -1017,7 +1022,8 @@ section > p + .list {
         padding: 10px;
     }
 
-    .shot {
+    .shot,
+    .shot:active {
         position: relative;
         inset: auto;
         width: 100%;
