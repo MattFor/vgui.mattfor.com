@@ -165,8 +165,17 @@ a:hover {
     border-color: var(--in);
 }
 
-.main {
-    padding-inline: 38px;
+/* Drawn on 16 pixels: share/icons.py */
+.icon {
+    flex: none;
+    width: 16px;
+    height: 16px;
+    color: var(--accent);
+}
+
+.btn .icon {
+    margin-right: 9px;
+    vertical-align: -2px;
 }
 
 .row {
@@ -201,6 +210,9 @@ a:hover {
 }
 
 .bar nav a {
+    display: flex;
+    align-items: center;
+    gap: 8px;
     border: 1px solid transparent;
     padding: 4px 10px;
     color: var(--bright);
@@ -282,19 +294,20 @@ p + p {
 }
 
 .intro {
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: end;
-    gap: 14px 40px;
-    padding: 36px 0 26px;
-}
-
-.intro h1 {
-    grid-column: 1 / -1;
+    padding: 34px 0 26px;
 }
 
 .intro p {
-    margin: 0;
+    max-width: none;
+    margin-top: 2px;
+}
+
+.intro h1 + p {
+    margin-top: 12px;
+}
+
+.intro .row {
+    margin-top: 18px;
 }
 
 .intro + section {
@@ -371,12 +384,13 @@ legend {
 }
 
 .stage {
-    --x: 0.5%;
-    --y: 7.4%;
+    --x: 0%;
+    --y: 0%;
     --w: 72.4%;
-    --h: 85%;
+    --h: 90%;
     position: relative;
-    height: min(600px, 47vw);
+    isolation: isolate;
+    height: calc(min(600px, 47vw) + 40px);
     overflow: hidden;
     border: 1px solid;
     border-color: var(--in);
@@ -399,14 +413,36 @@ legend {
         --h 0.3s;
 }
 
-.stage img {
+/* The page starts under the title bar of Steam, so that the one of the window never covers it */
+.os {
+    height: 40px;
+    padding: 0 14px;
+    background: #171d25;
+    color: #b8bcbf;
+    font-size: 15px;
+    line-height: 40px;
+    text-align: right;
+    white-space: nowrap;
+}
+
+.stage img,
+.themed {
     position: absolute;
     inset: 0;
     width: 100%;
     max-width: none;
     height: 100%;
+}
+
+.stage img {
+    padding-top: 40px;
     object-fit: cover;
     object-position: 0 0;
+}
+
+/* Out of reach of the pointer, so that no browser drags the picture out of its window */
+:is(.stage, .shot) img {
+    pointer-events: none;
 }
 
 .themed {
@@ -504,11 +540,30 @@ footer .grip {
     margin-top: 10px;
     max-width: none;
     font-size: 15px;
+    text-align: center;
+}
+
+/* The layers that take the colours of the palette */
+.filters {
+    position: absolute;
+}
+
+.filters feFlood {
+    flood-color: var(--accent);
+}
+
+.tone {
+    filter: url('#tone');
+}
+
+.accent {
+    filter: url('#accent');
 }
 
 /* The windows of the client */
 .desk {
     position: relative;
+    isolation: isolate;
     aspect-ratio: 1200 / 780;
     border: 1px solid;
     border-color: var(--in);
@@ -525,8 +580,18 @@ footer .grip {
         0 0 0 1px #14180f,
         0 14px 30px rgb(0 0 0 / 0.5);
     cursor: move;
-    touch-action: pan-y;
+    touch-action: none;
     user-select: none;
+}
+
+.shot img {
+    width: 100%;
+}
+
+.shot img + img {
+    position: absolute;
+    inset: 0;
+    height: 100%;
 }
 
 .shot:focus-visible {
@@ -546,8 +611,45 @@ footer .grip {
 }
 
 .lists li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
     border-top: 1px solid var(--panel);
     padding: 7px 0;
+    font-size: 15px;
+}
+
+/* One raised panel in three parts */
+.rest {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 28px;
+    border: 1px solid;
+    border-color: var(--up);
+    background: var(--panel);
+}
+
+.rest div {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-content: start;
+    gap: 2px 16px;
+    padding: 16px 20px 18px;
+}
+
+.rest div + div {
+    border-left: 1px solid var(--dark);
+    box-shadow: inset 1px 0 var(--light);
+}
+
+.rest .icon {
+    grid-row: span 2;
+    width: 32px;
+    height: 32px;
+    margin-top: 3px;
+}
+
+.rest p {
     font-size: 15px;
 }
 
@@ -561,7 +663,7 @@ footer .grip {
 /* One small window for each palette, in its own colours */
 .minis {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     margin-top: 18px;
 }
@@ -735,6 +837,98 @@ section > p + .list {
     margin-top: 10px;
 }
 
+/* The scroll bar of the page: drawn, because Firefox gives its own one no edges and no arrows */
+.scroll {
+    display: none;
+    position: fixed;
+    top: var(--head, 0px);
+    right: 13px;
+    bottom: var(--foot, 0px);
+    z-index: 1;
+    flex-direction: column;
+    width: 17px;
+    background: color-mix(in srgb, var(--window) 60%, var(--dark));
+    user-select: none;
+    touch-action: none;
+}
+
+.scroll .key {
+    flex: none;
+    width: 17px;
+    height: 17px;
+}
+
+.scroll .key::before {
+    inset: 5px 4px;
+    border: 0;
+    background: currentColor;
+    clip-path: polygon(50% 0, 100% 100%, 0 100%);
+}
+
+.scroll .down::before {
+    rotate: 180deg;
+}
+
+.track {
+    flex: 1;
+}
+
+.thumb {
+    display: block;
+    border: 1px solid;
+    border-color: var(--up);
+    background: var(--button);
+}
+
+.thumb:hover {
+    background: var(--panel);
+}
+
+@media (scripting: enabled) and (pointer: fine) {
+    :root {
+        scrollbar-width: none;
+    }
+
+    .scroll {
+        display: flex;
+    }
+
+    .well {
+        padding-right: max(33px, 50% - 600px);
+    }
+}
+
+/* With enough room, the title bar and the bar with buttons stay, and the page moves between them */
+@media (min-width: 761px) and (min-height: 600px) {
+    :root {
+        --head: 56px;
+        --foot: 58px;
+        scroll-padding-top: var(--head);
+    }
+
+    .bar {
+        position: sticky;
+        z-index: 1;
+        background: var(--panel);
+    }
+
+    header.bar {
+        top: 0;
+        height: var(--head);
+        border-bottom: 1px solid var(--dark);
+    }
+
+    footer.bar {
+        bottom: 0;
+        height: var(--foot);
+        border-top: 1px solid var(--light);
+    }
+
+    .well {
+        border-block: 0;
+    }
+}
+
 @supports not selector(::-webkit-scrollbar) {
     :root {
         scrollbar-color: var(--button) var(--window);
@@ -753,8 +947,7 @@ section > p + .list {
 }
 
 @media (max-width: 900px) {
-    .split,
-    .intro {
+    .split {
         grid-template-columns: minmax(0, 1fr);
     }
 }
@@ -765,11 +958,29 @@ section > p + .list {
     }
 
     .well {
-        padding-inline: 12px;
+        padding-left: 12px;
+    }
+
+    .bar nav a {
+        padding-inline: 6px;
     }
 
     section {
         padding-top: 52px;
+    }
+
+    .rest {
+        grid-template-columns: 1fr;
+    }
+
+    .rest div + div {
+        border-top: 1px solid var(--dark);
+        border-left: 0;
+        box-shadow: inset 0 1px var(--light);
+    }
+
+    #client .note {
+        display: none;
     }
 
     .intro {
@@ -788,7 +999,11 @@ section > p + .list {
     .stage {
         --x: 14%;
         --w: 76%;
-        height: 420px;
+        height: 460px;
+    }
+
+    .os {
+        font-size: 0;
     }
 
     .tabs span {
@@ -803,9 +1018,11 @@ section > p + .list {
     }
 
     .shot {
-        position: static;
+        position: relative;
+        inset: auto;
         width: 100%;
         cursor: auto;
+        touch-action: auto;
     }
 
     .options thead {
@@ -834,6 +1051,20 @@ section > p + .list {
 
     .dialog .copy {
         flex-direction: column;
+    }
+}
+
+@media (max-width: 760px) and (scripting: enabled) and (pointer: fine) {
+    body {
+        padding-right: 22px;
+    }
+
+    .well {
+        padding-right: 12px;
+    }
+
+    .scroll {
+        right: 0;
     }
 }
 

@@ -3,14 +3,15 @@
 [![CI](https://github.com/MattFor/vgui.mattfor.com/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/MattFor/vgui.mattfor.com/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-The website of Classic VGUI, a free Millennium theme with the green look of old Steam.
+The website of Classic VGUI, a free Millennium theme with the olive look of old Steam and the maintained successor of OldSteam.
 
-![Four views of vgui.mattfor.com: a window moves over a Steam page and shows it in the theme, the client windows, a game page in the Dark palette, and the palettes in Grey](docs/images/showcase.gif)
+![Four views of vgui.mattfor.com: a window moves over a Steam page and shows it in the theme, the client windows, a game page in the Dark palette, and the palettes in custom colours](docs/images/showcase.gif)
 
 ## Features
 
 - A window over a real Steam page shows the same page in the theme. It moves, changes its size, minimises and maximises
-- Three palettes and seven colour pickers that paint the whole page
+- Three palettes and seven colour pickers that paint the whole page and its pictures
+- A title bar, a bar with buttons and a scroll bar, as in a window of old Steam
 - The windows of the client, the options and their defaults, and the installation
 - No cookie, no tracker, no request to another host. Plain HTML, CSS and one script
 - Open to every search engine, AI crawler and archive: `robots.txt`, `sitemap.xml`, `llms.txt` and JSON-LD
@@ -34,6 +35,8 @@ node --test test/site.test.mjs                         # check links, metadata a
 The link preview `site/share.gif` is a recording of `share/index.html`.
 
 `share/pictures.py` takes the pictures in `site/media/`: one Steam page in a browser without the theme (`stock`), then with its stylesheet for web pages in each palette.
+
+`share/tones.py` splits the olive pictures into layers, which the page paints in any colour. `share/icons.py` draws `site/icons.svg`.
 
 ## License
 

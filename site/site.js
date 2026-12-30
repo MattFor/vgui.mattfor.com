@@ -50,7 +50,12 @@ function hold() {
 const moveLens = ({ x, y, w, h }, dx, dy) =>
     place(stage, { x: clamp(x + dx, 12 - w, 88), y: clamp(y + dy, 0, 92), w, h });
 const sizeLens = ({ x, y, w, h }, dx, dy) =>
-    place(stage, { x, y, w: clamp(w + dx, 24, 100 - Math.max(x, 0)), h: clamp(h + dy, 12, 100 - y) });
+    place(stage, {
+        x,
+        y,
+        w: clamp(w + dx, 24, Math.max(w, 100 - Math.max(x, 0))),
+        h: clamp(h + dy, 12, Math.max(h, 100 - y))
+    });
 
 pull($('.title'), stage, hold, moveLens);
 pull($('.grip', lens), stage, hold, sizeLens);
@@ -87,24 +92,46 @@ $('.max').addEventListener('click', () => snap({ x: 0, y: 0, w: 100, h: 100 }, f
 const root = document.documentElement;
 const pickers = all('[type=color]');
 const minis = all('.mini');
-let shown = 'olive';
+const custom = $('.mini[data-palette=custom]');
+const TONES = ['dark', 'window', 'panel', 'button', 'light', 'text']; // the order in share/tones.py
 
-function draw() {
-    const view = $('[name=view]:checked').value;
-    for (const [css, look] of [
-        ['.stock', 'stock'],
-        ['.themed', shown]
-    ]) {
-        const file = `/media/${view}-${look}`;
-        $(css).srcset = `${file}.webp 1200w, ${file}-2x.webp 2400w`;
+const set = (element, name, value) => element.getAttribute(name) === value || element.setAttribute(name, value);
+
+// Two layers over an olive picture, which filters paint in the colours of the palette
+function paint(box, file, on) {
+    if (on && !$('.tone', box))
+        for (const layer of ['tone', 'accent'])
+            box.append(Object.assign(new Image(), { className: layer, alt: '', draggable: false }));
+    for (const layer of box.querySelectorAll('.tone, .accent')) {
+        layer.hidden = !on;
+        if (on) set(layer, 'src', `${file}-${layer.className}.webp`);
     }
 }
+function draw() {
+    const { palette } = root.dataset;
+    const view = `/media/${$('[name=view]:checked').value}`;
+    for (const [css, look] of [
+        ['.stock', 'stock'],
+        ['.themed img', palette === 'custom' ? 'olive' : palette]
+    ])
+        set($(css), 'srcset', `${view}-${look}.webp 1200w, ${view}-${look}-2x.webp 2400w`);
+    paint($('.themed'), view, palette === 'custom');
+    for (const shot of all('.shot'))
+        paint(shot, $('img', shot).getAttribute('src').replace('.webp', ''), palette !== 'olive');
+    const colours = TONES.map((name) => pickers.find((picker) => picker.name === name).value);
+    [...$('#tone feComponentTransfer').children].forEach((part, i) =>
+        part.setAttribute(
+            'tableValues',
+            colours.map((colour) => parseInt(colour.slice(1 + 2 * i, 3 + 2 * i), 16) / 255).join(' ')
+        )
+    );
+}
 function setPalette(name) {
-    shown = root.dataset.palette = name;
-    root.removeAttribute('style');
+    root.dataset.palette = name;
+    root.style.cssText = name === 'custom' ? custom.style.cssText : '';
     const style = getComputedStyle(root);
     for (const picker of pickers) picker.value = style.getPropertyValue(`--${picker.name}`).trim();
-    $(`[name=palette][value=${name}]`).checked = true;
+    for (const input of all('[name=palette]')) input.checked = input.value === name;
     for (const mini of minis) mini.setAttribute('aria-pressed', mini.dataset.palette === name);
     draw();
 }
@@ -112,12 +139,12 @@ for (const input of all('[name=view]')) input.addEventListener('change', draw);
 for (const input of all('[name=palette]')) input.addEventListener('change', () => setPalette(input.value));
 for (const picker of pickers)
     picker.addEventListener('input', () => {
-        root.style.setProperty(`--${picker.name}`, picker.value);
-        for (const mini of minis) mini.setAttribute('aria-pressed', false);
+        for (const { name, value } of pickers) custom.style.setProperty(`--${name}`, value);
+        setPalette('custom');
     });
 for (const mini of minis) mini.addEventListener('click', () => setPalette(mini.dataset.palette));
 // A reload in Firefox keeps the chosen fields
-setPalette($('[name=palette]:checked').value);
+setPalette($('[name=palette]:checked')?.value ?? 'olive');
 
 /* The windows of the client */
 let top = 1;
@@ -134,6 +161,50 @@ for (const shot of all('.shot')) {
         move(placeOf(shot), ...by);
     });
     pull(shot, desk, () => placeOf(shot), move);
+}
+
+/* The scroll bar of the page */
+const page = document.scrollingElement;
+const track = $('.track');
+const thumb = $('.thumb');
+const beyond = () => page.scrollHeight - innerHeight;
+const room = () => track.clientHeight - thumb.offsetHeight;
+const scroll = (top) => scrollTo({ top, behavior: 'instant' });
+
+function drawBar() {
+    thumb.style.height = `${Math.max((innerHeight / page.scrollHeight) * 100, 6)}%`;
+    thumb.style.translate = `0 ${clamp(page.scrollTop / beyond(), 0, 1) * room()}px`;
+}
+addEventListener('scroll', drawBar, { passive: true });
+addEventListener('resize', drawBar);
+new ResizeObserver(drawBar).observe(document.body);
+
+pull(
+    thumb,
+    track,
+    () => page.scrollTop,
+    (from, _, dy) => scroll(from + (((dy / 100) * track.clientHeight) / room()) * beyond())
+);
+track.addEventListener('pointerdown', (event) => {
+    if (event.target !== track || event.button) return;
+    const way = event.clientY < thumb.getBoundingClientRect().top ? -1 : 1;
+    scrollBy({ top: way * track.clientHeight * 0.9 });
+});
+for (const [css, way] of [
+    ['.up', -1],
+    ['.down', 1]
+]) {
+    const key = $(css);
+    let timer;
+    const stop = () => clearInterval(timer);
+    key.addEventListener('pointerdown', (event) => {
+        if (event.button) return;
+        const step = () => scroll(page.scrollTop + way * 40);
+        step();
+        stop();
+        timer = setInterval(step, 50);
+    });
+    for (const end of ['pointerup', 'pointerleave', 'pointercancel']) key.addEventListener(end, stop);
 }
 
 for (const button of all('.copy .btn'))

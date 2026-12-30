@@ -191,9 +191,21 @@ test('each view has its pictures in every palette and size', () => {
     const looks = ['stock', ...all(read('index.html'), /name="palette" value="(\w+)"/g)];
     assert.ok(views.length && looks.length > 1);
     const names = views.flatMap((view) => looks.flatMap((look) => [`${view}-${look}.webp`, `${view}-${look}-2x.webp`]));
+    const shots = all(read('index.html'), /src="\/media\/(client-[\w-]+)\.webp"/g);
+    assert.ok(shots.length);
+    names.push(...[...views, ...shots].flatMap((name) => [`${name}-tone.webp`, `${name}-accent.webp`]));
     assert.deepEqual(
         names.filter((name) => !found(`/media/${name}`)),
         []
+    );
+});
+
+test('each icon that a page uses is drawn', () => {
+    const drawn = all(read('icons.svg'), /<symbol id="(\w+)"/g);
+    faults((text) =>
+        all(text, /"\/icons\.svg#(\w+)"/g)
+            .filter((name) => !drawn.includes(name))
+            .map((name) => `no icon ${name}`)
     );
 });
 
