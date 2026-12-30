@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- The link preview. window.seek(ms) draws one moment: page-gif http://127.0.0.1:PORT/share/ OUT.gif, with the repository as the root of the server -->
+<html lang="en" data-palette="olive">
+    <head>
+        <meta charset="utf-8" />
+        <title>Link preview</title>
+        <link rel="stylesheet" href="../site/style.css" />
+        <style>
+            body {
+                width: 1200px;
+                height: 630px;
+                padding: 0;
+                overflow: hidden;
+            }
+            header {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                height: 96px;
+                padding: 0 26px;
+                color: var(--bright);
+                font-size: 31px;
+            }
+            header b {
+                font-size: 46px;
+                font-weight: 400;
+            }
+            header img {
+                width: 52px;
+            }
+            .stage {
+                height: 600px;
+                border-width: 1px 0 0;
+                animation: none;
+            }
+            .grab {
+                font-size: 22px;
+            }
+        </style>
+    </head>
+    <body>
+        <header><img src="../site/icon.svg" alt="" /><b>Classic VGUI</b><span>The green look of old Steam</span></header>
+        <div class="stage">
+            <img src="../site/media/search-stock.webp" alt="" />
+            <img class="themed" data-look="olive" src="../site/media/search-olive.webp" alt="" />
+            <img class="themed" data-look="dark" src="../site/media/search-dark.webp" alt="" hidden />
+            <img class="themed" data-look="grey" src="../site/media/search-grey.webp" alt="" hidden />
+            <div class="lens">
+                <div class="title"><span class="grab">Classic VGUI</span><i class="key min"></i><i class="key max"></i></div>
+                <i class="grip"></i>
+            </div>
+        </div>
+        <script src="share.js"></script>
+    </body>
+</html>

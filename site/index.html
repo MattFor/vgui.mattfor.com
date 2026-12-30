@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en" data-palette="olive">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+        <meta name="color-scheme" content="dark" />
+        <meta name="theme-color" content="#c4b550" />
+        <title>Classic VGUI: the old green Steam as a Millennium theme</title>
+        <meta
+            name="description"
+            content="Free Millennium theme with the olive green VGUI look of old Steam for the current client: library, friends, overlay, store and community pages, in four palettes."
+        />
+        <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
+        <link rel="canonical" href="https://vgui.mattfor.com/" />
+        <meta name="google-site-verification" content="8NLHDNYJupOmxmyN_N81VAHAVTRzv3Ou4KG667oWMcI" />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Classic VGUI" />
+        <meta property="og:locale" content="en_GB" />
+        <meta property="og:title" content="Classic VGUI" />
+        <meta property="og:description" content="The green look of old Steam on today's client. Free Millennium theme for Linux and Windows, in four palettes." />
+        <meta property="og:image" content="https://vgui.mattfor.com/share.gif" />
+        <meta property="og:image:type" content="image/gif" />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="An olive window with square edges moves over a dark blue Steam store page and shows the same page in the theme" />
+        <meta property="og:url" content="https://vgui.mattfor.com/" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="Classic VGUI" />
+        <meta name="twitter:description" content="The green look of old Steam on today's client. Free Millennium theme for Linux and Windows, in four palettes." />
+        <meta name="twitter:image" content="https://vgui.mattfor.com/share.gif" />
+        <meta name="twitter:image:alt" content="An olive window with square edges moves over a dark blue Steam store page and shows the same page in the theme" />
+        <link rel="alternate" type="application/json+oembed" href="https://vgui.mattfor.com/oembed.json" title="Classic VGUI" />
+        <link rel="icon" href="/favicon.ico" sizes="48x48" />
+        <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="stylesheet" href="/style.css" />
+        <script src="/site.js" type="module"></script>
+        <script type="application/ld+json">
+            {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "@id": "https://vgui.mattfor.com/#website",
+                        "name": "Classic VGUI",
+                        "url": "https://vgui.mattfor.com/",
+                        "description": "Free Millennium theme with the olive green VGUI look of old Steam for the current client.",
+                        "inLanguage": "en",
+                        "image": "https://vgui.mattfor.com/share.gif",
+                        "author": { "@type": "Person", "@id": "https://mattfor.com/#person", "name": "MattFor", "url": "https://mattfor.com/" }
+                    },
+                    {
+                        "@type": "SoftwareApplication",
+                        "@id": "https://vgui.mattfor.com/#software",
+                        "name": "Classic VGUI",
+                        "url": "https://vgui.mattfor.com/",
+                        "installUrl": "https://steambrew.app/theme/FfYRkTcqvqCCKj0OJKko",
+                        "downloadUrl": "https://github.com/MattFor/steam-classic-vgui/releases/latest",
+                        "applicationCategory": "DesktopEnhancementApplication",
+                        "operatingSystem": "Linux, Windows",
+                        "softwareRequirements": "Steam, Millennium 3.7.0 or later",
+                        "description": "Millennium theme that gives the current Steam client, its store and its community pages the green look of old Steam, in four palettes.",
+                        "image": "https://vgui.mattfor.com/share.gif",
+                        "screenshot": [
+                            "https://vgui.mattfor.com/media/client-library.webp",
+                            "https://vgui.mattfor.com/media/game-olive-2x.webp",
+                            "https://vgui.mattfor.com/media/client-settings.webp"
+                        ],
+                        "isAccessibleForFree": true,
+                        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+                        "license": "https://opensource.org/license/mit",
+                        "sameAs": ["https://github.com/MattFor/steam-classic-vgui", "https://codeberg.org/MattFor/steam-classic-vgui", "https://mattfor.com/projects/classic-vgui"],
+                        "author": { "@type": "Person", "@id": "https://mattfor.com/#person", "name": "MattFor", "url": "https://mattfor.com/" }
+                    }
+                ]
+            }
+        </script>
+    </head>
+    <body>
+        <header class="bar">
+            <a class="brand" href="/"><img src="/icon.svg" width="20" height="20" alt="" />Classic VGUI</a>
+            <nav aria-label="Page">
+                <a href="#client">Client</a>
+                <a href="#palettes">Palettes</a>
+                <a href="#options">Options</a>
+                <a href="#install">Install</a>
+            </nav>
+            <a class="btn" href="https://ko-fi.com/mattfor">Support on Ko-fi</a>
+        </header>
+
+        <main class="well">
+            <section class="intro">
+                <h1>The green look of old Steam on today's client</h1>
+                <p>Classic VGUI is a free Steam theme for Linux and Windows. It runs on <a href="https://steambrew.app">Millennium</a> and covers the client, the store and the community pages.</p>
+                <p class="row">
+                    <a class="btn main" href="#install">Install</a>
+                    <a class="btn" href="https://github.com/MattFor/steam-classic-vgui">Source on GitHub</a>
+                </p>
+            </section>
+
+            <section aria-label="Steam without and with the theme">
+                <div class="tools js">
+                    <fieldset class="tabs">
+                        <legend>Page</legend>
+                        <label><input type="radio" name="view" value="search" checked /><span>Store search</span></label>
+                        <label><input type="radio" name="view" value="game" /><span>Game page</span></label>
+                        <label><input type="radio" name="view" value="bundle" /><span>Bundle</span></label>
+                    </fieldset>
+                    <fieldset class="set">
+                        <legend>Palette</legend>
+                        <label><input type="radio" name="palette" value="olive" checked /><span>Olive</span></label>
+                        <label><input type="radio" name="palette" value="dark" /><span>Dark</span></label>
+                        <label><input type="radio" name="palette" value="grey" /><span>Grey</span></label>
+                    </fieldset>
+                </div>
+                <div class="stage">
+                    <img
+                        class="stock"
+                        draggable="false"
+                        src="/media/search-stock.webp"
+                        srcset="/media/search-stock.webp 1200w, /media/search-stock-2x.webp 2400w"
+                        sizes="(max-width: 760px) 840px, (max-width: 1280px) 94vw, 1200px"
+                        width="1200"
+                        height="600"
+                        alt="The store search of Steam without the theme: dark blue, with flat boxes"
+                    />
+                    <img
+                        class="themed"
+                        draggable="false"
+                        src="/media/search-olive.webp"
+                        srcset="/media/search-olive.webp 1200w, /media/search-olive-2x.webp 2400w"
+                        sizes="(max-width: 760px) 840px, (max-width: 1280px) 94vw, 1200px"
+                        width="1200"
+                        height="600"
+                        alt="The same page with the theme: olive panels, raised buttons and sunken lists"
+                    />
+                    <div class="lens">
+                        <div class="title">
+                            <button type="button" class="grab" aria-describedby="keys">
+                                <span class="name">Classic VGUI<span class="js"> - </span></span><span class="js">Drag this window</span>
+                            </button>
+                            <button type="button" class="key min js" aria-label="Minimise"></button>
+                            <button type="button" class="key max js" aria-label="Maximise"></button>
+                        </div>
+                        <i class="grip js"></i>
+                    </div>
+                </div>
+                <p class="note">Outside the window: Steam's own look. Inside it: the theme. Both are pictures of the same page, taken on 30 December 2026.</p>
+                <p id="keys" hidden>The arrow keys move the window. With Shift they change its size.</p>
+            </section>
+
+            <section id="client">
+                <h2>The client</h2>
+                <div class="desk">
+                    <img
+                        class="shot"
+                        draggable="false"
+                        tabindex="0"
+                        style="--x: 0%; --y: 0%; --w: 74%"
+                        src="/media/client-library.webp"
+                        width="1600"
+                        height="900"
+                        loading="lazy"
+                        alt="The library with the theme: the list of games on the left, news and covers on the right"
+                    />
+                    <img
+                        class="shot"
+                        draggable="false"
+                        tabindex="0"
+                        style="--x: 41%; --y: 46%; --w: 59%"
+                        src="/media/client-game-page.webp"
+                        width="782"
+                        height="440"
+                        loading="lazy"
+                        alt="The page of Half-Life in the library, with a raised Play button"
+                    />
+                    <img
+                        class="shot"
+                        draggable="false"
+                        tabindex="0"
+                        style="--x: 3%; --y: 45%; --w: 40%"
+                        src="/media/client-settings.webp"
+                        width="518"
+                        height="440"
+                        loading="lazy"
+                        alt="The Settings window, with sunken check boxes and raised drop-down lists"
+                    />
+                </div>
+                <p class="note js">A click brings a window to the front. Each one can be dragged.</p>
+                <div class="lists">
+                    <div>
+                        <h3>Client windows</h3>
+                        <ul>
+                            <li>Library, collections and game pages</li>
+                            <li>Downloads with their graph</li>
+                            <li>Settings and game properties</li>
+                            <li>Friends list, chat and notifications</li>
+                            <li>Menus, dialogs and the in-game overlay</li>
+                            <li>Startup, sign-in and Small Mode</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Web pages</h3>
+                        <ul>
+                            <li>Store, search, cart and checkout</li>
+                            <li>Account, wallet and family pages</li>
+                            <li>Workshop, guides and discussions</li>
+                            <li>Market, inventory and trade offers</li>
+                            <li>Groups, activity and badges</li>
+                            <li>News, charts and curators</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>Left as they are</h3>
+                        <ul>
+                            <li>Profiles with a background or theme of their own</li>
+                            <li>Steam's logos and artwork, which only take the tint of the palette</li>
+                            <li>Big Picture</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="palettes">
+                <h2>Four palettes</h2>
+                <div class="split">
+                    <div>
+                        <p>Olive is the Steam of 2003. Dark is the Steam of 2010, and Grey comes from the windows of Source games. The fourth palette takes seven colours of any kind.</p>
+                        <p class="js">Each choice here also paints this page.</p>
+                        <div class="minis js">
+                            <button type="button" class="mini" data-palette="olive">Olive<i></i></button>
+                            <button type="button" class="mini" data-palette="dark">Dark<i></i></button>
+                            <button type="button" class="mini" data-palette="grey">Grey<i></i></button>
+                        </div>
+                    </div>
+                    <table class="list colours">
+                        <thead>
+                            <tr>
+                                <th>Colour</th>
+                                <th>Where Steam shows it</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <th>
+                                    <label><input type="color" name="window" value="#3e4637" />Window</label>
+                                </th>
+                                <td>Page background, lists and pressed buttons</td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label><input type="color" name="panel" value="#4c5844" />Panel</label>
+                                </th>
+                                <td>Panels, title bars and menus</td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label><input type="color" name="button" value="#5a6a50" />Button</label>
+                                </th>
+                                <td>Buttons and selected rows</td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label><input type="color" name="light" value="#808080" />Light edge</label>
+                                </th>
+                                <td>Top and left edge of a raised button</td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label><input type="color" name="dark" value="#282e22" />Dark edge</label>
+                                </th>
+                                <td>Bottom and right edge of a raised button</td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label><input type="color" name="text" value="#d8ded3" />Text</label>
+                                </th>
+                                <td>Main text. The dimmer text is mixed from it</td>
+                            </tr>
+                            <tr>
+                                <th>
+                                    <label><input type="color" name="accent" value="#c4b550" />Accent</label>
+                                </th>
+                                <td>Hovered and active text, links and progress bars</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="options">
+                <h2>Options</h2>
+                <p>The palette and ten more options are under Steam > Millennium > Themes.</p>
+                <table class="list options">
+                    <thead>
+                        <tr>
+                            <th>Option</th>
+                            <th>Effect</th>
+                            <th>Default</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th>Keep Picture Colours</th>
+                            <td>Workshop and guide pictures keep their own colours</td>
+                            <td>Off</td>
+                        </tr>
+                        <tr>
+                            <th>Disable Avatar Frames</th>
+                            <td>No frames around profile pictures</td>
+                            <td>Off</td>
+                        </tr>
+                        <tr>
+                            <th>Hide What's New</th>
+                            <td>No news shelf on the library home page</td>
+                            <td>Off</td>
+                        </tr>
+                        <tr>
+                            <th>Hide Announcements Button</th>
+                            <td>No megaphone in the title bar</td>
+                            <td>Off</td>
+                        </tr>
+                        <tr>
+                            <th>Disable Download Logo</th>
+                            <td>No game logo on the downloads page</td>
+                            <td>Off</td>
+                        </tr>
+                        <tr>
+                            <th>Game List Text Size</th>
+                            <td>11 to 16 px</td>
+                            <td>13 px</td>
+                        </tr>
+                        <tr>
+                            <th>Uninstalled Games</th>
+                            <td>How visible they are in the game list, 30 to 100 %</td>
+                            <td>100 %</td>
+                        </tr>
+                        <tr>
+                            <th>Disable Avatar Status Lines</th>
+                            <td>No status lines on the avatars of friends</td>
+                            <td>On</td>
+                        </tr>
+                        <tr>
+                            <th>Disable New Message Line</th>
+                            <td>No yellow line and "New Message" in chats</td>
+                            <td>On</td>
+                        </tr>
+                        <tr>
+                            <th>Disable Chat Tab PFPs</th>
+                            <td>No profile pictures in the tabs of the chat</td>
+                            <td>Off</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section id="install">
+                <h2>Install</h2>
+                <div class="split">
+                    <ol class="steps">
+                        <li>Install <a href="https://docs.steambrew.app/users/getting-started/installation">Millennium</a> 3.7.0 or later, then start Steam.</li>
+                        <li>Open Steam > Millennium > Themes and click "Install a theme".</li>
+                        <li>
+                            Paste the ID of the theme:
+                            <span class="copy"><code>FfYRkTcqvqCCKj0OJKko</code><button type="button" class="btn js">Copy</button></span>
+                        </li>
+                        <li>Pick Classic VGUI in the list.</li>
+                    </ol>
+                    <div class="dialog">
+                        <h3>With Git</h3>
+                        <p>
+                            Clone the theme into the themes folder of Millennium, then pick it under Themes. The
+                            <a href="https://github.com/MattFor/steam-classic-vgui/releases/latest">newest release</a> also has a zip for that folder.
+                        </p>
+                        <h4>Linux</h4>
+                        <span class="copy"
+                            ><code>git clone https://github.com/MattFor/steam-classic-vgui.git ~/.local/share/Steam/millennium/themes/steam-classic-vgui</code
+                            ><button type="button" class="btn js">Copy</button></span
+                        >
+                        <h4>Windows, in PowerShell</h4>
+                        <span class="copy"
+                            ><code>git clone https://github.com/MattFor/steam-classic-vgui.git "C:\Program Files (x86)\Steam\millennium\themes\steam-classic-vgui"</code
+                            ><button type="button" class="btn js">Copy</button></span
+                        >
+                    </div>
+                </div>
+            </section>
+
+            <section id="credits">
+                <h2>Credits</h2>
+                <div class="split">
+                    <ul class="plain">
+                        <li><a href="https://github.com/MapleAtMorning/OldSteam-Theme">OldSteam</a> by MapleAtMorning is the theme that this one is built on. Used with permission.</li>
+                        <li>
+                            <a href="https://github.com/eyedine2/Classic-Steam-Library">Classic Steam Library</a> by naii_ gave the fallback colours, scroll bars and check boxes. Used with permission.
+                        </li>
+                        <li><a href="https://github.com/ungstein/OG-Steam">OG-Steam</a> by Ungstein is the original classic skin and the source of the olive palette.</li>
+                        <li>ShadowMonster99 helped with the Millennium integration of OldSteam.</li>
+                    </ul>
+                    <p>
+                        Classic VGUI is made by <a href="https://mattfor.com/">MattFor</a> and has the MIT licence. It is no product of Valve. Steam, Half-Life and the other games in the pictures
+                        belong to their owners.
+                    </p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="bar">
+            <a class="btn" href="https://mattfor.com/projects/classic-vgui">mattfor.com</a>
+            <span class="row">
+                <a class="btn" href="https://discord.gg/T2yNra8A9x">Discord</a>
+                <a class="btn" href="https://github.com/MattFor/steam-classic-vgui/issues">Issues</a>
+                <a class="btn" href="https://github.com/MattFor/steam-classic-vgui/blob/master/CHANGELOG.md">Changelog</a>
+                <a class="btn" href="https://codeberg.org/MattFor/steam-classic-vgui">Codeberg</a>
+            </span>
+            <a class="btn" href="https://github.com/MattFor/steam-classic-vgui">GitHub</a>
+            <i class="grip"></i>
+        </footer>
+    </body>
+</html>

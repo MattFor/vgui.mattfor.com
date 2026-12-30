@@ -1,0 +1,61 @@
+#!/usr/bin/env -S uv run --script
+# /// script
+# dependencies = ["playwright==1.63", "pillow"]
+# ///
+"""Take the pictures of site/media: share/pictures.py THEME-REPO OUT-DIR CHROMIUM
+
+Each Steam page without the theme, then with its stylesheet for web pages in each palette.
+After new pictures, change the date under the window in site/index.html.
+"""
+
+import io
+import sys
+from pathlib import Path
+
+from PIL import Image
+from playwright.sync_api import sync_playwright
+
+STORE = "https://store.steampowered.com"
+VIEWS = {
+	"search": f"{STORE}/search/?developer=Valve&category1=998&l=english&cc=gb",
+	"game": f"{STORE}/app/70/HalfLife/?l=english&cc=gb",
+	"bundle": f"{STORE}/bundle/232/?l=english&cc=gb",
+}
+# The client shows neither the header of the website nor the hint to sign in
+HIDE = "#global_header, .banner_open_in_steam, #cookiePrefPopup { display: none !important }"
+SWAP = """css => {
+    document.querySelector('style.theme')?.remove();
+    const style = Object.assign(document.createElement('style'), { className: 'theme', textContent: css });
+    document.head.append(style);
+}"""
+
+theme, out, chromium = (Path(argument) for argument in sys.argv[1:])
+base = (theme / "webkit.pages.css").read_text()
+LOOKS = {"stock": None, "olive": base}
+for name in ("dark", "grey"):
+	LOOKS[name] = base + (theme / f"css/config/palette-{name}.css").read_text()
+
+with sync_playwright() as playwright:
+	browser = playwright.chromium.launch(executable_path=chromium)
+	context = browser.new_context(viewport={"width": 1200, "height": 600}, device_scale_factor=2)
+	for name, value in {"birthtime": "0", "wants_mature_content": "1"}.items():
+		context.add_cookies([{"name": name, "value": value, "url": STORE}])
+	for view, address in VIEWS.items():
+		page = context.new_page()
+		page.goto(address)
+		page.wait_for_timeout(3000)
+		page.add_style_tag(content=HIDE)
+		page.evaluate("scrollTo(0, 0)")
+		for look, css in LOOKS.items():
+			if css:
+				page.evaluate(SWAP, css)
+			if view == "game":
+				# A still in place of the film; the gallery moves on after a few seconds
+				page.locator('img[src*="0000002343.116x65"]').first.click()
+				page.evaluate("scrollTo(0, 0)")
+			page.wait_for_timeout(1200)
+			picture = Image.open(io.BytesIO(page.screenshot())).convert("RGB")
+			picture.save(out / f"{view}-{look}-2x.webp", quality=72, method=6)
+			picture.reduce(2).save(out / f"{view}-{look}.webp", quality=84, method=6)
+		page.close()
+	browser.close()

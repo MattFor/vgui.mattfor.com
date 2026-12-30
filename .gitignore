@@ -1,0 +1,6 @@
+
+.idea
+.vscode
+*.swp
+*~
+.ruff_cache/

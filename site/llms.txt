@@ -1,0 +1,25 @@
+# Classic VGUI
+
+> Free Millennium theme that gives the current Steam client, its store and its community pages the olive green VGUI look of old Steam.
+
+Classic VGUI covers the library, downloads, settings, friends list, chat, menus, notifications, the in-game overlay, and the startup and sign-in windows. Store, community and checkout pages are recoloured from Steam's own stylesheets. Customised profiles keep the look of their owner. Big Picture is not themed. It has four palettes: Olive, Dark (Steam in 2010), Grey (Source games) and Custom with seven colours. It needs Steam on Linux or Windows and Millennium 3.7.0 or later. It is made by MattFor, builds on OldSteam by MapleAtMorning with permission, and has the MIT licence. It is no product of Valve.
+
+## Install
+
+1. Install Millennium 3.7.0 or later and start Steam.
+2. Open Steam > Millennium > Themes and click "Install a theme".
+3. Paste the ID `FfYRkTcqvqCCKj0OJKko`.
+4. Pick Classic VGUI in the list.
+
+## Pages
+
+- [Home](https://vgui.mattfor.com/): A Steam page without and with the theme, the client windows, palettes, options and installation.
+- [Theme store](https://steambrew.app/theme/FfYRkTcqvqCCKj0OJKko): The theme in the store of Millennium.
+- [Project page](https://mattfor.com/projects/classic-vgui): News and an exhibit on mattfor.com.
+
+## Source
+
+- [Theme on GitHub](https://github.com/MattFor/steam-classic-vgui): CSS, JavaScript, releases and issues.
+- [Theme on Codeberg](https://codeberg.org/MattFor/steam-classic-vgui): Mirror of the repository.
+- [How the files fit together](https://github.com/MattFor/steam-classic-vgui/blob/master/docs/editing.md): File map, editing rules and the steps after a Steam update.
+- [Website on GitHub](https://github.com/MattFor/vgui.mattfor.com): Source of this site.

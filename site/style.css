@@ -1,0 +1,858 @@
+/* The palettes of the theme: css/universal.css and css/config/palette-*.css in its repository */
+:root,
+[data-palette] {
+    --window: #3e4637;
+    --panel: #4c5844;
+    --button: #5a6a50;
+    --light: #808080;
+    --dark: #282e22;
+    --text: #d8ded3;
+    --accent: #c4b550;
+    --bright: color-mix(in srgb, var(--text) 70%, #fff);
+    --link: color-mix(in srgb, var(--accent) 85%, #fff);
+    --up: var(--light) var(--dark) var(--dark) var(--light);
+    --in: var(--dark) var(--light) var(--light) var(--dark);
+}
+
+:root {
+    color-scheme: dark;
+    accent-color: var(--accent);
+    scroll-behavior: smooth;
+}
+
+[data-palette='dark'] {
+    --window: #262626;
+    --panel: #363636;
+    --button: #484848;
+    --light: #6b6b6b;
+    --dark: #161616;
+    --text: #dedede;
+    --accent: #8fb9e0;
+}
+
+[data-palette='grey'] {
+    --window: #535353;
+    --panel: #646464;
+    --button: #767676;
+    --light: #a3a3a3;
+    --dark: #363636;
+    --text: #f0f0f0;
+    --accent: #ffb84d;
+}
+
+/* Typed, so that a move that the page makes can run as a transition */
+@property --x {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 0%;
+}
+@property --y {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 0%;
+}
+@property --w {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 100%;
+}
+@property --h {
+    syntax: '<percentage>';
+    inherits: true;
+    initial-value: 100%;
+}
+
+*,
+::before,
+::after {
+    box-sizing: border-box;
+}
+
+html {
+    background: var(--panel);
+}
+
+/* Tahoma is the typeface of VGUI */
+body {
+    margin: 0;
+    padding: 0 12px;
+    background: var(--panel);
+    color: var(--text);
+    font:
+        16px/1.55 Tahoma,
+        Verdana,
+        'DejaVu Sans',
+        'Noto Sans',
+        sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+fieldset {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+[hidden] {
+    display: none;
+}
+
+a {
+    color: var(--link);
+    text-underline-offset: 0.2em;
+}
+
+a:hover {
+    color: var(--text);
+}
+
+:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--dark);
+}
+
+@media (scripting: none) {
+    .js {
+        display: none !important;
+    }
+}
+
+/* Raised: a button, a window. Sunken: a list, a field, a pressed button */
+.btn,
+.key,
+.set span {
+    display: inline-block;
+    border: 1px solid;
+    border-color: var(--up);
+    border-radius: 0;
+    padding: 5px 14px;
+    background: var(--button);
+    color: var(--bright);
+    font: inherit;
+    font-size: 15px;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover,
+.key:hover,
+.set label:hover span,
+.set :checked + span {
+    background: var(--window);
+    color: var(--link);
+}
+
+.btn:active,
+.key:active,
+.set :checked + span {
+    border-color: var(--in);
+}
+
+.main {
+    padding-inline: 38px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* The page is one window: a title bar, a sunken view, a bar with buttons */
+.bar {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 24px;
+    padding: 10px 4px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--bright);
+    text-decoration: none;
+}
+
+.bar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px;
+    margin-right: auto;
+}
+
+.bar nav a {
+    border: 1px solid transparent;
+    padding: 4px 10px;
+    color: var(--bright);
+    text-decoration: none;
+}
+
+.bar nav a:hover {
+    border-color: var(--in);
+    background: var(--window);
+    color: var(--link);
+}
+
+footer.bar {
+    justify-content: space-between;
+    padding: 12px 18px 14px 4px;
+    overflow: hidden;
+}
+
+.well {
+    border: 1px solid;
+    border-color: var(--in);
+    padding: 0 max(16px, 50% - 600px) 72px;
+    background: var(--window);
+}
+
+section {
+    padding-top: 72px;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--bright);
+    font-weight: 400;
+    text-wrap: balance;
+}
+
+h1 {
+    font-size: clamp(28px, 3.7vw, 45px);
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+}
+
+/* As the shelves of the library: the name, then a line to the end */
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+h2::after {
+    content: '';
+    flex: 1;
+    border-top: 1px solid var(--dark);
+    border-bottom: 1px solid var(--light);
+}
+
+h3 {
+    font-size: 18px;
+}
+
+h4 {
+    margin: 16px 0 0;
+    color: var(--bright);
+    font-size: 15px;
+    font-weight: 400;
+}
+
+p {
+    max-width: 68ch;
+    text-wrap: pretty;
+}
+
+p + p {
+    margin-top: 12px;
+}
+
+.intro {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: end;
+    gap: 14px 40px;
+    padding: 36px 0 26px;
+}
+
+.intro h1 {
+    grid-column: 1 / -1;
+}
+
+.intro p {
+    margin: 0;
+}
+
+.intro + section {
+    padding-top: 0;
+}
+
+/* The page of Steam and the window that shows it in the theme */
+.tools {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: end;
+    justify-content: space-between;
+    gap: 10px 24px;
+}
+
+fieldset {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+}
+
+legend {
+    float: left;
+    padding: 0 10px 0 0;
+}
+
+.tabs legend {
+    position: absolute;
+    clip-path: inset(50%);
+}
+
+:is(.tabs, .set) label {
+    position: relative;
+}
+
+:is(.tabs, .set) input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+}
+
+:is(.tabs, .set) :focus-visible + span {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+}
+
+.set {
+    padding-bottom: 7px;
+}
+
+.set span {
+    padding: 3px 12px;
+}
+
+.tabs span {
+    display: block;
+    border: 1px solid;
+    border-color: var(--light) var(--dark) transparent var(--light);
+    margin-right: 3px;
+    padding: 5px 16px;
+    background: var(--window);
+}
+
+.tabs label:hover span {
+    color: var(--link);
+}
+
+.tabs :checked + span {
+    padding-block: 8px 7px;
+    background: var(--panel);
+    color: var(--bright);
+}
+
+.stage {
+    --x: 0.5%;
+    --y: 7.4%;
+    --w: 72.4%;
+    --h: 85%;
+    position: relative;
+    height: min(600px, 47vw);
+    overflow: hidden;
+    border: 1px solid;
+    border-color: var(--in);
+    background: #1b2838;
+    user-select: none;
+    animation: arrive 1.5s 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+
+@keyframes arrive {
+    from {
+        --x: 38%;
+    }
+}
+
+.stage.is-moving {
+    transition:
+        --x 0.3s,
+        --y 0.3s,
+        --w 0.3s,
+        --h 0.3s;
+}
+
+.stage img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    object-fit: cover;
+    object-position: 0 0;
+}
+
+.themed {
+    clip-path: inset(var(--y) calc(100% - var(--x) - var(--w)) calc(100% - var(--y) - var(--h)) var(--x));
+}
+
+.lens {
+    position: absolute;
+    top: var(--y);
+    left: var(--x);
+    width: var(--w);
+    height: var(--h);
+    min-height: 40px;
+    border: 5px solid var(--panel);
+    border-top-width: 0;
+    box-shadow:
+        0 0 0 1px var(--dark),
+        inset 0 0 0 1px var(--dark),
+        0 0 0 2px var(--light),
+        0 14px 34px rgb(0 0 0 / 0.55);
+    cursor: move;
+}
+
+.title {
+    position: relative;
+    display: flex;
+    gap: 4px;
+    height: 40px;
+    margin: 0 -5px;
+    padding: 6px 7px;
+    background: var(--panel);
+    touch-action: none;
+}
+
+.grab {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    border: 0;
+    padding: 0 6px;
+    background: none;
+    color: var(--bright);
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    cursor: move;
+}
+
+.key {
+    position: relative;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+}
+
+.key::before {
+    content: '';
+    position: absolute;
+    inset: 7px;
+    border: 0 solid currentColor;
+    border-bottom-width: 2px;
+}
+
+.max::before {
+    border-width: 3px 1px 1px;
+}
+
+/* Three diagonal rows of dots; the padding widens the part that a finger can hit */
+.grip {
+    position: absolute;
+    right: -4px;
+    bottom: -4px;
+    width: 34px;
+    height: 34px;
+    padding: 20px 0 0 20px;
+    background: conic-gradient(at 2px 2px, #0000 75%, var(--light) 0) 0 0 / 5px 5px content-box;
+    clip-path: polygon(100% 0, 100% 100%, 0 100%);
+    cursor: nwse-resize;
+    touch-action: none;
+}
+
+footer .grip {
+    right: 0;
+    bottom: 3px;
+    cursor: auto;
+}
+
+.is-small .grip {
+    display: none;
+}
+
+.note {
+    margin-top: 10px;
+    max-width: none;
+    font-size: 15px;
+}
+
+/* The windows of the client */
+.desk {
+    position: relative;
+    aspect-ratio: 1200 / 780;
+    border: 1px solid;
+    border-color: var(--in);
+    overflow: hidden;
+    background: color-mix(in srgb, var(--dark) 82%, #000);
+}
+
+.shot {
+    position: absolute;
+    top: calc(var(--y) + 2.4%);
+    left: calc(var(--x) * 0.96 + 2%);
+    width: calc(var(--w) * 0.96);
+    box-shadow:
+        0 0 0 1px #14180f,
+        0 14px 30px rgb(0 0 0 / 0.5);
+    cursor: move;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.shot:focus-visible {
+    outline-offset: 0;
+}
+
+.lists {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 24px 32px;
+    margin-top: 26px;
+}
+
+.lists ul {
+    margin-top: 8px;
+    list-style: none;
+}
+
+.lists li {
+    border-top: 1px solid var(--panel);
+    padding: 7px 0;
+    font-size: 15px;
+}
+
+.split {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    align-items: start;
+    gap: 28px 48px;
+}
+
+/* One small window for each palette, in its own colours */
+.minis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.mini {
+    border: 1px solid;
+    border-color: var(--up);
+    padding: 5px 7px 8px;
+    background: var(--panel);
+    color: var(--bright);
+    font: inherit;
+    font-size: 15px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mini i {
+    display: block;
+    height: 66px;
+    margin-top: 5px;
+    border: 1px solid;
+    border-color: var(--in);
+    background:
+        linear-gradient(var(--accent) 0 0) 9px 10px / 38% 4px,
+        linear-gradient(var(--text) 0 0) 9px 21px / 66% 4px,
+        linear-gradient(var(--text) 0 0) 9px 32px / 52% 4px,
+        linear-gradient(var(--button) 0 0) 9px 45px / 46% 11px,
+        var(--window);
+    background-repeat: no-repeat;
+}
+
+.mini:hover,
+.mini[aria-pressed='true'] {
+    color: var(--link);
+}
+
+.mini[aria-pressed='true'] {
+    outline: 1px solid var(--accent);
+}
+
+/* A list view: raised column heads over a sunken list */
+.list {
+    width: 100%;
+    border: 1px solid;
+    border-color: var(--in);
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 15px;
+    text-align: left;
+}
+
+.list :is(td, th) {
+    padding: 7px 14px;
+    font-weight: 400;
+}
+
+.list tbody th {
+    color: var(--bright);
+    white-space: nowrap;
+}
+
+.list thead th {
+    border: 1px solid;
+    border-color: var(--up);
+    padding-block: 5px;
+    background: var(--panel);
+    color: var(--bright);
+}
+
+.list tbody tr:hover {
+    background: var(--panel);
+}
+
+section > p + .list {
+    margin-top: 18px;
+}
+
+.colours label {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+}
+
+.colours tbody th {
+    padding-block: 4px;
+}
+
+[type='color'] {
+    width: 46px;
+    height: 28px;
+    border: 1px solid;
+    border-color: var(--in);
+    border-radius: 0;
+    padding: 0;
+    appearance: none;
+    background: none;
+    cursor: pointer;
+}
+
+::-webkit-color-swatch-wrapper {
+    padding: 0;
+}
+
+::-webkit-color-swatch {
+    border: 0;
+    border-radius: 0;
+}
+
+::-moz-color-swatch {
+    border: 0;
+    border-radius: 0;
+}
+
+.steps {
+    padding-left: 1.5em;
+}
+
+.steps li {
+    margin-bottom: 14px;
+    padding-left: 6px;
+}
+
+.steps li::marker {
+    color: var(--link);
+}
+
+.dialog {
+    border: 1px solid;
+    border-color: var(--up);
+    padding: 18px 20px 20px;
+    background: var(--panel);
+}
+
+.dialog p {
+    margin-top: 6px;
+}
+
+.copy {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.copy code {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid;
+    border-color: var(--in);
+    padding: 6px 10px;
+    background: var(--window);
+    color: var(--bright);
+    font:
+        14px/1.5 'Lucida Console',
+        Consolas,
+        'DejaVu Sans Mono',
+        monospace;
+    overflow-wrap: anywhere;
+}
+
+.copy .btn {
+    align-self: start;
+    min-width: 84px;
+}
+
+.plain {
+    list-style: none;
+}
+
+.plain li + li {
+    margin-top: 10px;
+}
+
+@supports not selector(::-webkit-scrollbar) {
+    :root {
+        scrollbar-color: var(--button) var(--window);
+    }
+}
+
+::-webkit-scrollbar {
+    width: 17px;
+    background: var(--window);
+}
+
+::-webkit-scrollbar-thumb {
+    border: 1px solid;
+    border-color: var(--up);
+    background: var(--button);
+}
+
+@media (max-width: 900px) {
+    .split,
+    .intro {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+@media (max-width: 760px) {
+    body {
+        padding: 0 6px;
+    }
+
+    .well {
+        padding-inline: 12px;
+    }
+
+    section {
+        padding-top: 52px;
+    }
+
+    .intro {
+        padding: 24px 0 20px;
+    }
+
+    .bar nav {
+        order: 1;
+        width: 100%;
+    }
+
+    .brand {
+        margin-right: auto;
+    }
+
+    .stage {
+        --x: 14%;
+        --w: 76%;
+        height: 420px;
+    }
+
+    .tabs span {
+        padding-inline: 11px;
+    }
+
+    .desk {
+        display: grid;
+        gap: 10px;
+        aspect-ratio: auto;
+        padding: 10px;
+    }
+
+    .shot {
+        position: static;
+        width: 100%;
+        cursor: auto;
+    }
+
+    .options thead {
+        display: none;
+    }
+
+    .options :is(tr, th, td) {
+        display: block;
+    }
+
+    .options tbody th {
+        padding-bottom: 0;
+    }
+
+    .options td {
+        padding-block: 0;
+    }
+
+    .options td:last-child {
+        padding-bottom: 8px;
+    }
+
+    .options td:last-child::before {
+        content: 'Default: ';
+    }
+
+    .dialog .copy {
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 760px) and (scripting: enabled) {
+    .grab .name {
+        display: none;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        scroll-behavior: auto;
+    }
+
+    .stage {
+        animation: none;
+    }
+
+    .stage.is-moving {
+        transition: none;
+    }
+}

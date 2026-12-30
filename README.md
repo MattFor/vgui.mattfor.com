@@ -1,0 +1,42 @@
+# Classic VGUI Website
+
+[![CI](https://github.com/MattFor/vgui.mattfor.com/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/MattFor/vgui.mattfor.com/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+The website of Classic VGUI, a free Millennium theme with the green look of old Steam.
+
+![Four views of vgui.mattfor.com: a window moves over a Steam page and shows it in the theme, the client windows, a game page in the Dark palette, and the palettes in Grey](docs/images/showcase.gif)
+
+## Features
+
+- A window over a real Steam page shows the same page in the theme. It moves, changes its size, minimises and maximises
+- Three palettes and seven colour pickers that paint the whole page
+- The windows of the client, the options and their defaults, and the installation
+- No cookie, no tracker, no request to another host. Plain HTML, CSS and one script
+- Open to every search engine, AI crawler and archive: `robots.txt`, `sitemap.xml`, `llms.txt` and JSON-LD
+
+## Requirements
+
+- Node.js for the tests
+- Python, or any other static web server, to view the site
+
+## Building
+
+The files in `site/` are served as they are, without a build step.
+
+```sh
+git clone https://github.com/MattFor/vgui.mattfor.com
+cd vgui.mattfor.com
+python3 -m http.server 8000 --bind 127.0.0.1 -d site   # view at http://127.0.0.1:8000
+node --test test/site.test.mjs                         # check links, metadata and pictures
+```
+
+The link preview `site/share.gif` is a recording of `share/index.html`.
+
+`share/pictures.py` takes the pictures in `site/media/`: one Steam page in a browser without the theme (`stock`), then with its stylesheet for web pages in each palette.
+
+## License
+
+MIT, see [LICENSE](LICENSE). By [MattFor](https://github.com/MattFor).
+
+Steam and the games in the pictures belong to their owners.
