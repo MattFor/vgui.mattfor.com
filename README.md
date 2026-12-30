@@ -42,4 +42,4 @@ The link preview `site/share.gif` is a recording of `share/index.html`.
 
 MIT, see [LICENSE](LICENSE). By [MattFor](https://github.com/MattFor).
 
-Steam and the games in the pictures belong to their owners.
+[Steam](https://store.steampowered.com/) and the games in the pictures belong to their owners.
