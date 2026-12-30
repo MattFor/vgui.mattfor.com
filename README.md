@@ -3,7 +3,7 @@
 [![CI](https://github.com/MattFor/vgui.mattfor.com/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/MattFor/vgui.mattfor.com/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
-The website of Classic VGUI, a free Millennium theme with the olive look of old Steam and the maintained successor of OldSteam.
+The website of Classic VGUI, the maintained successor of OldSteam: a free Millennium theme with the olive look of old Steam.
 
 ![Four views of vgui.mattfor.com: a window moves over a Steam page and shows it in the theme, the client windows, a game page in the Dark palette, and the palettes in custom colours](docs/images/showcase.gif)
 
