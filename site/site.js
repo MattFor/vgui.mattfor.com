@@ -47,8 +47,9 @@ function hold() {
     stage.classList.remove('is-small');
     return box;
 }
+const highest = () => -4000 / stage.clientHeight; // the title bar, 40 px, above the edge
 const moveLens = ({ x, y, w, h }, dx, dy) =>
-    place(stage, { x: clamp(x + dx, 12 - w, 88), y: clamp(y + dy, 0, 92), w, h });
+    place(stage, { x: clamp(x + dx, 12 - w, 88), y: clamp(y + dy, highest(), 92), w, h });
 const sizeLens = ({ x, y, w, h }, dx, dy) =>
     place(stage, {
         x,
@@ -86,7 +87,7 @@ function snap(box, small) {
     normal = back ? undefined : from;
 }
 $('.min').addEventListener('click', () => snap({ x: 1, y: 92, w: 32, h: 0 }, true));
-$('.max').addEventListener('click', () => snap({ x: 0, y: 0, w: 100, h: 100 }, false));
+$('.max').addEventListener('click', () => snap({ x: 0, y: highest(), w: 100, h: 100 - highest() }, false));
 
 /* The page of Steam and the palette */
 const root = document.documentElement;
@@ -97,16 +98,59 @@ const TONES = ['dark', 'window', 'panel', 'button', 'light', 'text']; // the ord
 
 const set = (element, name, value) => element.getAttribute(name) === value || element.setAttribute(name, value);
 
-// Two layers over an olive picture, which filters paint in the colours of the palette
-function paint(box, file, on) {
-    if (on && !$('.tone', box))
-        for (const layer of ['tone', 'accent'])
-            box.append(Object.assign(new Image(), { className: layer, alt: '', draggable: false }));
-    for (const layer of box.querySelectorAll('.tone, .accent')) {
-        layer.hidden = !on;
-        if (on) set(layer, 'src', `${file}-${layer.className}.webp`);
+const layers = new Map();
+function layer(file) {
+    if (!layers.has(file)) {
+        const image = Object.assign(new Image(), { src: file });
+        layers.set(
+            file,
+            image.decode().then(() => image)
+        );
     }
+    return layers.get(file);
 }
+
+// Two layers of an olive picture, which filters paint in the colours of the palette.
+// Once, on a canvas: a filter on the page itself runs again for each step of a window. Safari has no filter for a canvas
+const once = 'filter' in CanvasRenderingContext2D.prototype;
+async function paint(box, file, on, picture = `${file}.webp`) {
+    const job = (box.job = {});
+    if (!once) {
+        if (on && !$('.tone', box)) box.append(new Image(), new Image());
+        [...box.querySelectorAll('img')].slice(1).forEach((image, i) => {
+            image.className = ['tone', 'accent'][i];
+            image.hidden = !on;
+            if (on) set(image, 'src', `${file}-${image.className}.webp`);
+        });
+        return;
+    }
+    let canvas = $('canvas', box);
+    if (!on) return canvas?.setAttribute('hidden', '');
+    if (!canvas) box.append((canvas = Object.assign(document.createElement('canvas'), { hidden: true })));
+    const [base, tone, accent] = await Promise.all([picture, `${file}-tone.webp`, `${file}-accent.webp`].map(layer));
+    await new Promise(requestAnimationFrame);
+    if (box.job !== job) return; // a newer choice: a colour picker sends many in one frame
+    const shape = tone.naturalWidth / tone.naturalHeight;
+    const shown = Math.max(box.clientWidth, box.clientHeight * shape) * devicePixelRatio;
+    canvas.width = Math.min(tone.naturalWidth, Math.round(shown)); // not larger than it is shown: a large one moves slowly
+    canvas.height = Math.round(canvas.width / shape);
+    const ink = canvas.getContext('2d', { alpha: false });
+    ink.imageSmoothingQuality = 'high';
+    for (const [filter, image] of [
+        ['none', base],
+        ['url(#tone)', tone],
+        ['url(#accent)', accent]
+    ]) {
+        ink.filter = filter;
+        ink.drawImage(image, 0, 0, canvas.width, canvas.height);
+    }
+    canvas.hidden = false;
+}
+let settled;
+addEventListener('resize', () => {
+    clearTimeout(settled);
+    settled = setTimeout(draw, 200);
+});
 function draw() {
     const { palette } = root.dataset;
     const view = `/media/${$('[name=view]:checked').value}`;
@@ -115,9 +159,6 @@ function draw() {
         ['.themed img', palette === 'custom' ? 'olive' : palette]
     ])
         set($(css), 'srcset', `${view}-${look}.webp 1200w, ${view}-${look}-2x.webp 2400w`);
-    paint($('.themed'), view, palette === 'custom');
-    for (const shot of all('.shot'))
-        paint(shot, $('img', shot).getAttribute('src').replace('.webp', ''), palette !== 'olive');
     const colours = TONES.map((name) => pickers.find((picker) => picker.name === name).value);
     [...$('#tone feComponentTransfer').children].forEach((part, i) =>
         part.setAttribute(
@@ -125,6 +166,9 @@ function draw() {
             colours.map((colour) => parseInt(colour.slice(1 + 2 * i, 3 + 2 * i), 16) / 255).join(' ')
         )
     );
+    paint($('.themed'), view, palette === 'custom', `${view}-olive${devicePixelRatio > 1 ? '-2x' : ''}.webp`);
+    for (const shot of all('.shot'))
+        paint(shot, $('img', shot).getAttribute('src').replace('.webp', ''), palette !== 'olive');
 }
 function setPalette(name) {
     root.dataset.palette = name;
@@ -167,23 +211,26 @@ for (const shot of all('.shot')) {
 const page = document.scrollingElement;
 const track = $('.track');
 const thumb = $('.thumb');
-const beyond = () => page.scrollHeight - innerHeight;
-const room = () => track.clientHeight - thumb.offsetHeight;
 const scroll = (top) => scrollTo({ top, behavior: 'instant' });
+let beyond = 1; // how far the page scrolls, and how far the thumb moves for it
+let room = 0;
 
-function drawBar() {
+const drawBar = () => (thumb.style.translate = `0 ${clamp(scrollY / beyond, 0, 1) * room}px`);
+function measure() {
     thumb.style.height = `${Math.max((innerHeight / page.scrollHeight) * 100, 6)}%`;
-    thumb.style.translate = `0 ${clamp(page.scrollTop / beyond(), 0, 1) * room()}px`;
+    beyond = Math.max(page.scrollHeight - innerHeight, 1);
+    room = track.clientHeight - thumb.offsetHeight;
+    drawBar();
 }
 addEventListener('scroll', drawBar, { passive: true });
-addEventListener('resize', drawBar);
-new ResizeObserver(drawBar).observe(document.body);
+addEventListener('resize', measure);
+new ResizeObserver(measure).observe(document.body);
 
 pull(
     thumb,
     track,
     () => page.scrollTop,
-    (from, _, dy) => scroll(from + (((dy / 100) * track.clientHeight) / room()) * beyond())
+    (from, _, dy) => scroll(from + (((dy / 100) * track.clientHeight) / room) * beyond)
 );
 track.addEventListener('pointerdown', (event) => {
     if (event.target !== track || event.button) return;

@@ -385,13 +385,13 @@ legend {
 
 .stage {
     --x: 0%;
-    --y: 0%;
+    --y: 7.4%;
     --w: 72.4%;
-    --h: 90%;
+    --h: 85%;
     position: relative;
     isolation: isolate;
-    height: calc(min(600px, 47vw) + 40px);
-    overflow: hidden;
+    height: min(600px, 47vw);
+    clip-path: inset(-42px 0 0); /* the title bar may go over the top edge, so that it hides nothing of the page */
     border: 1px solid;
     border-color: var(--in);
     background: #1b2838;
@@ -413,35 +413,19 @@ legend {
         --h 0.3s;
 }
 
-/* The page starts under the title bar of Steam, so that the one of the window never covers it */
-.os {
-    height: 40px;
-    padding: 0 14px;
-    background: #171d25;
-    color: #b8bcbf;
-    font-size: 15px;
-    line-height: 40px;
-    text-align: right;
-    white-space: nowrap;
-}
-
-.stage img,
+.stage :is(img, canvas),
 .themed {
     position: absolute;
     inset: 0;
     width: 100%;
     max-width: none;
     height: 100%;
-}
-
-.stage img {
-    padding-top: 40px;
     object-fit: cover;
     object-position: 0 0;
 }
 
 /* Out of reach of the pointer, so that no browser drags the picture out of its window */
-:is(.stage, .shot) img {
+:is(.stage, .shot) :is(img, canvas) {
     pointer-events: none;
 }
 
@@ -593,9 +577,16 @@ footer .grip {
     width: 100%;
 }
 
-.shot img + img {
+/* The canvas holds the whole picture: one layer moves faster than two */
+img:has(+ canvas:not([hidden])) {
+    opacity: 0;
+}
+
+.shot :is(img, canvas) + img,
+.shot canvas {
     position: absolute;
     inset: 0;
+    width: 100%;
     height: 100%;
 }
 
@@ -1004,11 +995,7 @@ section > p + .list {
     .stage {
         --x: 14%;
         --w: 76%;
-        height: 460px;
-    }
-
-    .os {
-        font-size: 0;
+        height: 420px;
     }
 
     .tabs span {
