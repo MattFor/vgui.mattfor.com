@@ -302,8 +302,16 @@ p + p {
     padding: 34px 0 26px;
 }
 
+.side {
+    display: grid;
+    align-self: end;
+    gap: 8px;
+    text-align: center;
+}
+
 .maker {
     display: grid;
+    text-align: left;
     grid-template-columns: auto auto;
     column-gap: 16px;
     border: 1px solid;
