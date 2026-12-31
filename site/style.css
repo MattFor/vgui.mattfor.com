@@ -294,7 +294,35 @@ p + p {
 }
 
 .intro {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px 32px;
     padding: 34px 0 26px;
+}
+
+.maker {
+    display: grid;
+    grid-template-columns: auto auto;
+    column-gap: 16px;
+    border: 1px solid;
+    border-color: var(--up);
+    padding: 12px 18px 12px 12px;
+    background: var(--panel);
+    font-size: 15px;
+}
+
+.maker img {
+    grid-row: span 3;
+    align-self: center;
+    border: 1px solid;
+    border-color: var(--in);
+}
+
+.maker .icon {
+    margin: 0 6px 0 3px;
+    vertical-align: -2px;
 }
 
 .intro p {
@@ -947,6 +975,13 @@ section > p + .list {
     background: var(--button);
 }
 
+/* The bar with buttons has one line, too short here for the icons */
+@media (min-width: 761px) and (max-width: 980px) {
+    footer .icon {
+        display: none;
+    }
+}
+
 @media (max-width: 900px) {
     .split {
         grid-template-columns: minmax(0, 1fr);
@@ -995,6 +1030,25 @@ section > p + .list {
 
     .brand {
         margin-right: auto;
+    }
+
+    footer.bar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        padding-right: 4px;
+    }
+
+    footer .row {
+        display: contents;
+    }
+
+    footer.bar > .btn:first-child {
+        grid-column: span 2;
+    }
+
+    footer .grip {
+        display: none;
     }
 
     .stage {

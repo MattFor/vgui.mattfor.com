@@ -13,6 +13,7 @@ The website of Classic VGUI, the maintained successor of OldSteam: a free Millen
 - Three palettes and seven colour pickers that paint the whole page and its pictures
 - A title bar, a bar with buttons and a scroll bar, as in a window of old Steam
 - The windows of the client, the options and their defaults, and the installation
+- The version of the theme and its downloads on GitHub and Steambrew, at most 10 minutes old
 - No cookie, no tracker, no request to another host. Plain HTML, CSS and one script
 - Open to every search engine, AI crawler and archive: `robots.txt`, `sitemap.xml`, `llms.txt` and JSON-LD
 
@@ -37,6 +38,8 @@ The link preview `site/share.gif` is a recording of `share/index.html`.
 `share/pictures.py` takes the pictures in `site/media/`: one Steam page in a browser without the theme (`stock`), then with its stylesheet for web pages in each palette.
 
 `share/tones.py` splits the olive pictures into layers, which the page paints in any colour. `share/icons.py` draws `site/icons.svg`.
+
+`share/stats.sh` runs on the server and writes `stats.json`, from which the page takes the version and the downloads.
 
 ## License
 

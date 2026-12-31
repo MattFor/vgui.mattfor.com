@@ -267,3 +267,12 @@ for (const button of all('.copy .btn'))
         button.textContent = 'Copied';
         setTimeout(() => (button.textContent = 'Copy'), 2000);
     });
+
+/* The version and the downloads: share/stats.sh writes them on the server. Without them, the numbers in the page stay */
+fetch('/stats.json')
+    .then((answer) => answer.json())
+    .then(({ version, downloads }) => {
+        $('#version').textContent = version;
+        $('#count').textContent = downloads.toLocaleString('en');
+    })
+    .catch(() => {});

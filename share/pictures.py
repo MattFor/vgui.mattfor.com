@@ -5,7 +5,7 @@
 """Take the pictures of site/media: share/pictures.py THEME-REPO OUT-DIR CHROMIUM
 
 Each Steam page without the theme, then with its stylesheet for web pages in each palette.
-After new pictures, change the date under the window in site/index.html.
+After new pictures, run share/tones.py.
 """
 
 import io
@@ -23,6 +23,14 @@ VIEWS = {
 }
 # The client shows neither the header of the website nor the hint to sign in
 HIDE = "#global_header, .banner_open_in_steam, #cookiePrefPopup { display: none !important }"
+# The theme makes a few parts some pixels taller. Without that, nothing jumps at the edge of the window
+ALIGN = """
+.responsive_page_template_content { margin-top: -1px !important }
+.searchbar { box-sizing: border-box !important; height: 40px !important }
+.search_results_filtered_warning { box-sizing: border-box !important; height: 34px !important }
+.search_collapse_block:has(#TagSuggest) { margin-bottom: 12px !important }
+.tab_item_cap_img { width: 184px !important; height: 69px !important; translate: -8px -4px }
+"""
 SWAP = """css => {
     document.querySelector('style.theme')?.remove();
     const style = Object.assign(document.createElement('style'), { className: 'theme', textContent: css });
@@ -30,7 +38,7 @@ SWAP = """css => {
 }"""
 
 theme, out, chromium = (Path(argument) for argument in sys.argv[1:])
-base = (theme / "webkit.pages.css").read_text()
+base = (theme / "webkit.pages.css").read_text() + ALIGN
 LOOKS = {"stock": None, "olive": base}
 for name in ("dark", "grey"):
 	LOOKS[name] = base + (theme / f"css/config/palette-{name}.css").read_text()
