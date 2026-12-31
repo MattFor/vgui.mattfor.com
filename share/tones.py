@@ -31,31 +31,18 @@ ACCENT = np.array([0xC4, 0xB5, 0x50], float)
 
 # Artwork in the pictures of the client: left, top, right, bottom. The badges on the covers are no artwork
 COVERS = [
-	(round(297 + 141.1 * i), top, round(423 + 141.1 * i), bottom)
-	for i in range(9)
-	for top, bottom in ((377, 567), (586, 776), (795, 846))
+	(round(321 + 178.5 * i), top, round(473 + 178.5 * i), bottom)
+	for i in range(7)
+	for top, bottom in ((453, 680), (704, 828))
 ]
 BADGES = [
-	(
-		round(297 + 141.1 * i) + (6 if i < 2 and top < 600 else 18),
-		top,
-		round(297 + 141.1 * i) + (119 if i < 2 and top < 600 else 109),
-		top + 18,
-	)
-	for i in range(9)
-	for top in (550, 759)
+	(round(321 + 178.5 * i) + (10 if i < 2 else 22), 662, round(321 + 178.5 * i) + (142 if i < 2 else 130), 684)
+	for i in range(7)
 ]
-NEWS = [
-	(297, 113, 528, 243),
-	(540, 113, 771, 243),
-	(783, 113, 1014, 243),
-	(1025, 113, 1256, 243),
-	(1268, 113, 1499, 243),
-	(1511, 113, 1572, 243),
-]
+NEWS = [(round(322 + 291.3 * i), 136, min(round(597 + 291.3 * i), 1566), 291) for i in range(5)]
 ART = {
-	"client-library": (COVERS + NEWS, [*BADGES, (328, 223, 528, 243)]),
-	"client-game-page": ([(138, 31, 772, 160)], []),
+	"client-library": (COVERS + NEWS, [*BADGES, (928, 270, 1180, 291)]),
+	"client-game-page": ([(298, 76, 1566, 391)], []),
 	"client-settings": ([], []),
 }
 
@@ -98,7 +85,7 @@ def artwork(name: str, shape: tuple[int, int]) -> np.ndarray:
 
 
 if __name__ == "__main__":
-	for name in (*ART, "search-olive-2x", "game-olive-2x", "bundle-olive-2x"):
+	for name in (*ART, "search-olive-2x", "game-olive-2x", "bundle-olive-2x", "market-olive-2x"):
 		rgb = load(name)
 		tone, accent, far = split(rgb)
 		alpha = np.clip((44 - far) / 20, 0, 1) * ~artwork(name, tone.shape)

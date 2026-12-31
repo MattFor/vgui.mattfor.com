@@ -409,6 +409,12 @@ legend {
     background: var(--window);
 }
 
+@media (max-width: 480px) {
+    .tabs span {
+        padding-inline: 10px;
+    }
+}
+
 .tabs label:hover span {
     color: var(--link);
 }

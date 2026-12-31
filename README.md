@@ -8,7 +8,7 @@
 
 The website of Classic VGUI, the maintained successor of OldSteam: a free Millennium theme with the olive look of old Steam.
 
-![Four views of vgui.mattfor.com: a window moves over a Steam page and shows it in the theme, the client windows, a game page in the Dark palette, and the palettes in custom colours](docs/images/showcase.gif)
+![Four views of vgui.mattfor.com: a window moves over a Steam page and shows it in the theme, the client windows, the Community Market in the Dark palette, and the client in custom colours](docs/images/showcase.gif)
 
 ## Features
 

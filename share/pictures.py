@@ -20,6 +20,7 @@ VIEWS = {
 	"search": f"{STORE}/search/?developer=Valve&category1=998&l=english&cc=gb",
 	"game": f"{STORE}/app/70/HalfLife/?l=english&cc=gb",
 	"bundle": f"{STORE}/bundle/232/?l=english&cc=gb",
+	"market": "https://steamcommunity.com/market/search?appid=440&l=english",
 }
 # The client shows neither the header of the website nor the hint to sign in
 HIDE = "#global_header, .banner_open_in_steam, #cookiePrefPopup { display: none !important }"
@@ -35,6 +36,14 @@ SWAP = """css => {
     document.querySelector('style.theme')?.remove();
     const style = Object.assign(document.createElement('style'), { className: 'theme', textContent: css });
     document.head.append(style);
+}"""
+
+NO_COOKIE_BOX = """() => {
+    for (let box of document.querySelectorAll('body *')) {
+        if (box.children.length || box.textContent.trim() !== 'Reject All') continue;
+        while (box && getComputedStyle(box).position !== 'fixed') box = box.parentElement;
+        box?.style.setProperty('display', 'none', 'important');
+    }
 }"""
 
 theme, out, chromium = (Path(argument) for argument in sys.argv[1:])
@@ -53,7 +62,12 @@ with sync_playwright() as playwright:
 		page.goto(address)
 		page.wait_for_timeout(3000)
 		page.add_style_tag(content=HIDE)
-		page.evaluate("scrollTo(0, 0)")
+		top = 0
+		if view == "market":
+			# Under the header of the website, which the client does not show
+			page.evaluate(NO_COOKIE_BOX)
+			top = 262
+		page.evaluate("top => scrollTo(0, top)", top)
 		for look, css in LOOKS.items():
 			if css:
 				page.evaluate(SWAP, css)
