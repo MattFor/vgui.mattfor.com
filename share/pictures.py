@@ -24,12 +24,21 @@ VIEWS = {
 }
 # The client shows neither the header of the website nor the hint to sign in
 HIDE = "#global_header, .banner_open_in_steam, #cookiePrefPopup { display: none !important }"
-# The theme makes a few parts some pixels taller. Without that, nothing jumps at the edge of the window
-ALIGN = """
-.responsive_page_template_content { margin-top: -1px !important }
+# For both versions. The client shows its pages in this font, a browser shows some of their text in Arial
+SAME = """
+body * { font-family: "Motiva Sans", Arial, sans-serif !important; text-transform: none !important }
+#term, #TagSuggest { box-sizing: border-box !important; height: 27px !important }
 .searchbar { box-sizing: border-box !important; height: 40px !important }
 .search_results_filtered_warning { box-sizing: border-box !important; height: 34px !important }
-.search_collapse_block:has(#TagSuggest) { margin-bottom: 12px !important }
+"""
+# The theme makes a few parts some pixels taller. Without that, nothing jumps at the edge of the window
+ALIGN = """
+input.rFKwchjD-WU- { translate: -1px 0 }
+#price_range_display { margin-top: -2px !important }
+.discount_prices { padding-right: 0 !important }
+.search_result_row .discount_block:not(.no_discount) .discount_prices { padding-right: 6px !important }
+.responsive_page_template_content { margin-top: -1px !important }
+.search_collapse_block:has(#TagSuggest) { margin-bottom: 16px !important }
 .tab_item_cap_img { width: 184px !important; height: 69px !important; translate: -8px -4px }
 """
 SWAP = """css => {
@@ -47,8 +56,8 @@ NO_COOKIE_BOX = """() => {
 }"""
 
 theme, out, chromium = (Path(argument) for argument in sys.argv[1:])
-base = (theme / "webkit.pages.css").read_text() + ALIGN
-LOOKS = {"stock": None, "olive": base}
+base = (theme / "webkit.pages.css").read_text() + SAME + ALIGN
+LOOKS = {"stock": SAME, "olive": base}
 for name in ("dark", "grey"):
 	LOOKS[name] = base + (theme / f"css/config/palette-{name}.css").read_text()
 
@@ -69,8 +78,7 @@ with sync_playwright() as playwright:
 			top = 262
 		page.evaluate("top => scrollTo(0, top)", top)
 		for look, css in LOOKS.items():
-			if css:
-				page.evaluate(SWAP, css)
+			page.evaluate(SWAP, css)
 			if view == "game":
 				# A still in place of the film; the gallery moves on after a few seconds
 				page.locator('img[src*="0000002343.116x65"]').first.click()
